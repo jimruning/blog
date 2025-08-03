@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}搜索结果 - 我的博客{% endblock %}
+
+{% block content %}
+    <h2>搜索结果</h2>
+    {% if query %}
+        <p>搜索关键词: "{{ query }}"</p>
+        {% if results %}
+            <ul>
+                {% for post in results %}
+                    <li>
+                        <a href="{% url 'post_detail' post_id=post.id %}">{{ post.title }}</a>
+                        - {{ post.created_time|date:"Y-m-d" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>没有找到与 "{{ query }}" 相关的文章。</p>
+        {% endif %}
+    {% else %}
+        <p>请输入搜索关键词。</p>
+    {% endif %}
+{% endblock %}

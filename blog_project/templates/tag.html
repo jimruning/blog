@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tag.name }} - 标签文章 - 我的博客{% endblock %}
+
+{% block content %}
+    <h2>标签: {{ tag.name }}</h2>
+    <p>共 {{ posts.count }} 篇文章</p>
+    <hr>
+    {% if posts %}
+        <ul>
+            {% for post in posts %}
+                <li>
+                    <a href="{% url 'post_detail' post_id=post.id %}">{{ post.title }}</a>
+                    - {{ post.created_time|date:"Y-m-d" }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>该标签下暂无文章。</p>
+    {% endif %}
+{% endblock %}

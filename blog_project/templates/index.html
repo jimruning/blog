@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 我的博客{% endblock %}
+
+{% block content %}
+    <div class="main-content">
+        {% for post in page_obj %}
+            <article>
+                <h2><a href="{% url 'post_detail' post_id=post.id %}">{{ post.title }}</a></h2>
+                <p>{{ post.created_time|date:"Y-m-d" }}</p>
+                <p>{{ post.content|truncatewords:30 }}</p>
+            </article>
+        {% endfor %}
+
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; first</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+                {% endif %}
+
+                <span class="current">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <h3>分类</h3>
+        {% if categories %}
+            <ul>
+                {% for category in categories %}
+                    <li><a href="{% url 'category_detail' category_name=category.name %}">{{ category.name }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>暂无分类。</p>
+        {% endif %}
+
+        <h3>标签</h3>
+        {% if tags %}
+            <ul>
+                {% for tag in tags %}
+                    <li><a href="{% url 'tag_detail' tag_name=tag.name %}">{{ tag.name }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>暂无标签。</p>
+        {% endif %}
+    </div>
+{% endblock %}
